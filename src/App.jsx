@@ -4,6 +4,7 @@ const navItems = [
   { label: "About", href: "#about" },
   { label: "Strengths", href: "#strengths" },
   { label: "Experience", href: "#experience" },
+  { label: "Background", href: "#background" },
   { label: "Engineering Work", href: "#work" },
   { label: "Contact", href: "#contact" },
 ];
@@ -11,15 +12,23 @@ const navItems = [
 const strengths = [
   {
     title: "Integration Engineering",
-    text: "Built and maintained 40+ integrations across HRMS, CRM, file storage, knowledge, and project management platforms.",
+    text: "Built and maintained 40+ third-party integrations across HRMS, CRM, file storage, knowledge, and project management platforms.",
+  },
+  {
+    title: "Developer Tooling",
+    text: "Built and maintained Truto's CLI as a full platform interface from the terminal, with the same capabilities as the dashboard plus LLM-powered integration and unified-mapping generation.",
   },
   {
     title: "Backend Systems & APIs",
-    text: "Designed backend services, retrieval flows, and synchronization logic for production systems used in fast-moving startup environments.",
+    text: "Designed backend services, retrieval flows, and synchronization logic for production systems in fast-moving startup environments.",
   },
   {
     title: "AI Knowledge Systems",
-    text: "Worked on permission-aware retrieval, ingestion, and filtering pipelines for AI-powered workplace knowledge products.",
+    text: "Improved ingestion and permission-aware retrieval for workplace AI products, including a roughly 40% response-time reduction at Chat Aid.",
+  },
+    {
+    title: "Evidence-Led Debugging",
+    text: "Investigated customer and production issues with logs, provider APIs, and sandbox checks, then verified fixes before rollout.",
   },
   {
     title: "Startup Ownership",
@@ -29,51 +38,147 @@ const strengths = [
 
 const experiences = [
   {
+    role: "Senior Software Engineer",
+    company: "Truto",
+    period: "May 2026 - Nov 2026",
+    summary:
+      "At a unified API platform, I moved between developer experience, customer integrations, and the reliability of the core product.",
+    bullets: [
+      "Led Truto's CLI, a full platform interface with dashboard-equivalent capabilities. Added LLM-powered integration and mapping builders, schema discovery, safer apply previews, retries, and coverage checks.",
+      "Expanded accounting API coverage by adding or deepening more than 900 mappings across providers such as NetSuite, QuickBooks, and Xero.",
+      "Built 15+ reusable historical backfill jobs and resolved provider-specific sync issues, including NetSuite tax support and timezone boundaries.",
+      "Shipped platform capabilities spanning tenant management, OAuth connection flows, and a customer-facing audit log.",
+      "Diagnosed a Slack reconnect loop affecting 65 customer accounts and restored the integrations catalogue after hitting a D1 query limit.",
+      "Found and fixed CLI security flaws involving JSONata code execution and server-side request forgery (SSRF).",
+    ],
+  },
+  {
     role: "Software Engineer",
     company: "Chat Aid",
-    period: "May 2025 - Present",
+    period: "Jun 2025 - Apr 2026",
     summary:
-      "Working across backend systems, integrations, and AI pipelines in a small engineering team.",
+      "Worked on a workplace AI assistant, from data connectors and retrieval quality to admin controls and customer-facing fixes.",
     bullets: [
-      "Built Microsoft Teams integration using Graph APIs, OAuth, and background workers.",
-      "Developed direct integrations for platforms such as Notion and Confluence, reducing dependency on external services and lowering cost.",
-      "Improved AI retrieval pipelines by refining filtering logic, permission checks, and reducing noisy processing paths.",
-      "Built admin-controlled knowledge workflows so teams could add trusted question-answer content without requiring external integrations.",
-      "Fixed permission logic for admin-provided answers so access could be scoped to a single user, team, or channel instead of being globally available.",
-      "Debugged and resolved production issues across integrations and AI workflows with a focus on reliability.",
+      "Built a queued Microsoft Teams sync with Graph APIs and OAuth, handling chats and channels while respecting source permissions.",
+      "Replaced selected third-party connector paths with direct Notion, Confluence, and Microsoft integrations, reducing cost and improving control.",
+      "Reduced AI answer response time by about 40% by filtering irrelevant documents earlier and tightening permission checks.",
+      "Built admin-managed Q&A so teams could add trusted question-and-answer content without connecting an external integration; scoped each answer to the right user, team, or channel.",
+      "Shipped a Dropbox–Zapier connection within hours for a new customer onboarding, and fixed production issues across Dropbox, Confluence, Zendesk, and AI workflows.",
     ],
   },
   {
-    role: "Freelance Software Engineer",
+    role: "Software Development Engineer 1",
     company: "Springworks",
-    period: "Jan 2026 - Present",
+    period: "Aug 2024 - May 2025",
     summary:
-      "Supporting backend automation and verification workflows with a focus on clean internal operations.",
+      "Built integrations and data pipelines for AI and enterprise workflow products across fast-moving requirements. Supported backend automation for backgorung verification workflows.",
     bullets: [
-      "Built automation for employment verification workflows.",
-      "Implemented task routing and review flows for operational teams.",
-      "Improved tooling that reduced manual processing steps.",
+      "Helped grow the integration catalog past 40 providers across HR, CRM, ticketing, file storage, and knowledge tools.",
+      "Automated campaign initiation for AI-validated employment checks, removing 764 manual operations (about 45% of cases) within four days of release.",
+      "Connected verification errors to task allocation, routing work for 160+ daily cases to the responsible agent and cutting manual follow-ups.",
+      "Unblocked operations with controlled billing-review status overrides and automatic assignment of processed verification emails to the right team.",
+      "Built marketplace apps for Keka and Zoho People so customers could install the integrations directly from their HR platform and send employee data into SpringVerify",
+      "Reworked HubSpot document ingestion to sync changes incrementally, turning a roughly two-day run into 30–40 minutes.",
+      "Streamlined redundant MongoDB writes, taking storage usage from 50 GB down to 7 GB.",
+      "Worked with customer-facing teams on enterprise onboarding and integration setup issues.",
+      "Fixed a multi-source ingestion bug that could expose one customer's data to another, strengthening customer data privacy.",
     ],
   },
   {
-    role: "SDE Intern to SDE 1",
+    role: "Software Development Engineer Intern",
     company: "Springworks",
-    period: "Aug 2023 - May 2025",
+    period: "Aug 2023 - Aug 2024",
     summary:
-      "Built integrations and data pipelines for AI and enterprise workflow products across fast-moving requirements.",
+      "Joined the product engineering team and contributed to Trivia and Albus, Springworks' AI-powered workplace knowledge assistant.",
     bullets: [
-      "Built and maintained 40+ third-party integrations.",
+      "Earned an early full-time offer in May 2024 following strong internship performance.",
       "Standardized integration architecture, reducing new integration development time to 4-5 hours.",
-      "Reduced sync timelines from days to minutes with incremental ingestion.",
-      "Resolved a critical data isolation issue in multi-tenant ingestion.",
-      "Built marketplace integrations for HR platforms including Keka and Zoho People.",
-      "Worked with customer-facing teams during enterprise onboarding to troubleshoot integration setups.",
-      "Fixed Slack integration issues including archived-channel handling to prevent data loss.",
+      "Investigated and fixed a channel-archival bug that could delete historical Slack data.",
+      "Built backend features and Slack Apps with Node.js, JavaScript and Slack Bolt.",
+      "Introduced detailed test scenarios covering edge cases and unintended flow changes, helping catch regressions earlier.",
     ],
   },
 ];
 
 const caseStudies = [
+  {
+    eyebrow: "Truto",
+    meta: "Developer tooling",
+    title: "Truto CLI & Developer Tooling",
+    description:
+      "Owned Truto's full platform interface from the terminal, with the same capabilities as its dashboard plus LLM-powered integration and unified-mapping generation.",
+    chips: [
+      "Node.js",
+      "Generative AI",
+      "API Development",
+      "Developer Tools",
+      "Automation",
+      "Security Engineering",
+    ],
+    challenges: [
+      "Discovering useful provider schemas and documentation across inconsistent APIs",
+      "Adding methods without overwriting existing integration configuration",
+      "Making generated output safer and more reliable to apply",
+    ],
+    approach: [
+      "Built schema and documentation discovery, LLM-powered unified-mapping generation, and local embedding-based references",
+      "Added incremental generation, transient API retries, endpoint-matched coverage checks, and apply previews",
+      "Addressed JSONata code-execution and documentation-fetch SSRF risks",
+    ],
+    impact:
+      "Released several CLI versions and supported integration development across the Truto platform.",
+  },
+  {
+    eyebrow: "Truto",
+    meta: "900+ accounting mappings",
+    title: "Unified Accounting API Coverage",
+    description:
+      "Expanded accounting coverage by researching provider APIs and adding or deepening unified data mappings across new and existing integrations.",
+    chips: [
+      "REST APIs",
+      "Accounting Integrations",
+      "Data Mapping",
+      "Sandbox Testing",
+      "Data Synchronization"    ],
+    challenges: [
+      "Provider APIs differed in available resources, fields, and write behaviour",
+      "Customer workflows depended on provider-specific details such as tax, sync windows, and deleted records",
+      "Coverage needed to grow without breaking existing mappings",
+    ],
+    approach: [
+      "Researched provider API behaviour and mapped supported data to unified accounting models",
+      "Added coverage for eight new integrations and deepened eleven existing integrations",
+      "Implemented each provider's unified API mappings and validated them against its sandbox account.",
+    ],
+    impact:
+      "Added or enhanced 900+ data mappings, broadening accounting coverage across the unified API.",
+  },
+  {
+    eyebrow: "Truto",
+    meta: "Backend + dashboard",
+    title: "Customer-Facing Audit Log",
+    description:
+      "Built an audit-log feature that helps administrators review important account and platform activity from a searchable dashboard.",
+    chips: [
+      "Backend APIs",
+      "Cloud Infrastructure",
+      "Audit Logging",
+      "Admin Tools",
+      "Search & Export",
+    ],
+    challenges: [
+      "Capturing account and administrative events across backend flows",
+      "Making audit history useful to admins without exposing unrelated activity",
+      "Connecting persistent storage, filters, export, and documentation",
+    ],
+    approach: [
+      "Added audit-event storage and API support",
+      "Built a searchable and filterable dashboard page with CSV export",
+      "Documented the event types and audit-log workflow",
+    ],
+    impact:
+      "The first phase shipped to production in November 2026.",
+  },
   {
     eyebrow: "Springworks",
     meta: "40+ Integrations",
@@ -151,7 +256,7 @@ const caseStudies = [
     meta: "Verification Automation",
     title: "Automated Verification Workflow",
     description:
-      "Designed backend automation for employment verification workflows, enabling AI-validated cases to progress without manual intervention and eliminating ~750 manual operations (~45% of cases) within 4 days of release.",
+      "Designed backend automation for employment verification workflows, enabling AI-validated cases to progress without manual intervention and eliminating ~764 manual operations (~45% of cases) within 4 days of release.",
     chips: ["Workflow Automation", "Task Routing", "Operational Tooling"],
     challenges: [
       "Manual review steps were slowing down otherwise straightforward workflows",
@@ -169,7 +274,7 @@ const caseStudies = [
     meta: "Workflow Automation",
     title: "Error Review Task System",
     description:
-      "Built an automated error review task system that creates and assigns resolution tasks whenever verification errors are raised, eliminating manual follow-ups and improving turnaround for 100+ daily error cases.",
+      "Built an automated error review task system that creates and assigns resolution tasks whenever verification errors are raised, eliminating manual follow-ups and improving turnaround for 160+ daily error cases.",
     chips: [
       "Task Allocation",
       "Workflow Automation",
@@ -192,18 +297,11 @@ const caseStudies = [
 const skills = [
   {
     title: "Backend",
-    items: [
-      "Node.js",
-      "Express",
-      "REST APIs",
-      "OAuth",
-      "Webhooks",
-      "Queue Workers",
-    ],
+    items: ["Node.js", "TypeScript", "Express", "Java", "REST APIs", "GraphQL", "OAuth", "Webhooks", "Microservices"],
   },
   {
     title: "Data",
-    items: ["MongoDB", "MySQL", "Redis"],
+    items: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "Redis", "Valkey"],
   },
   {
     title: "Cloud & Ops",
@@ -212,18 +310,27 @@ const skills = [
       "AWS ECS",
       "AWS S3",
       "AWS SQS",
-      "AWS Cloudwatch",
+      "AWS CloudWatch",
+      "Cloudflare Workers",
+      "Durable Objects",
+      "Cloudflare D1",
+      "Cloudflare R2",
+      "Docker",
       "Azure DevOps",
       "Gitlab CI/CD",
+      "GitHub CI/CD",
+      "Sentry",
     ],
   },
   {
-    title: "Focus Areas",
+    title: "AI & Product Tools",
     items: [
-      "Integrations",
-      "Automations",
-      "AI Pipelines",
-      "Production Debugging",
+      "ONNX & Embeddings",
+      "Semantic Search",
+      "AI Retrieval",
+      "Redash",
+      "Appsmith",
+      "Integrations & Automation",
     ],
   },
 ];
@@ -377,13 +484,16 @@ function App() {
             </div>
           </div>
           <aside className="hero-card">
-            <p className="card-label">Current Focus</p>
+            <p className="card-label">Selected Impact</p>
             <ul className="focus-list">
               <li>
-                40+ integrations across enterprise tools and knowledge systems
+                900+ accounting mappings added or enhanced at Truto
               </li>
-              <li>Node.js APIs, sync pipelines, and backend services</li>
-              <li>AI knowledge systems with permissions and retrieval logic</li>
+              <li>40+ enterprise integrations at Springworks</li>
+              <li>
+                AI retrieval response time reduced by about 40% at Chat Aid
+              </li>
+               <li>AI knowledge systems with permissions and retrieval logic</li>
               <li>
                 Ownership across shipping, debugging, and reliability in small
                 teams
@@ -451,8 +561,7 @@ function App() {
               <div>
                 <p className="detail-label">Work Style</p>
                 <p>
-                  Collaborative, detail-conscious, calm under pressure, and
-                  production-minded
+                  Collaborative, detail-conscious, evidence-led debugging, and production-minded engineering
                 </p>
               </div>
             </article>
@@ -506,9 +615,91 @@ function App() {
           </div>
         </section>
 
+        <section id="background" className="content-section reveal">
+          <div className="section-heading">
+            <p className="section-tag">05 / Background</p>
+            <h2>Education, leadership, and recognition.</h2>
+          </div>
+          <div className="grid-two">
+            <article className="panel content-card">
+              <p className="detail-label">Education</p>
+              <div className="case-study-block">
+                <h3>Bachelor of Engineering in Computer Science</h3>
+                <p>Chitkara University · Rajpura, Punjab, India</p>
+                <p className="project-subtext">2020–2024 · CGPA 9.84/10</p>
+              </div>
+              <div className="case-study-block">
+                <h3>12th Class</h3>
+                <p>Sanatan Dharam Vidya Mandir School · Panipat, Haryana, India</p>
+                <p className="project-subtext">2019–2020</p>
+              </div>
+            </article>
+            <article className="panel content-card">
+              <p className="detail-label">Positions of Responsibility · ISTE, Chitkara University</p>
+              <div className="case-study-block">
+                <h3>President</h3>
+                <p className="project-subtext">Jul 2022–Jul 2023</p>
+                <ul>
+                  <li>Led a 30+ member technical society and organized 15+ events and workshops reaching 500+ students.</li>
+                  <li>Led event planning, team coordination, promotions, faculty collaboration, and speaker outreach.</li>
+                  <li>Mentored team members and emerging leads to support smooth delivery and continuity.</li>
+                </ul>
+              </div>
+              <div className="case-study-block">
+                <h3>Senior Executive</h3>
+                <p className="project-subtext">Mar 2022–Jun 2022</p>
+                <ul>
+                  <li>Coordinated on-site event flow, student movement, discipline, and crowd management.</li>
+                  <li>Handled stage and backstage logistics, speaker assistance, and volunteer assignments.</li>
+                </ul>
+              </div>
+              <div className="case-study-block">
+                <h3>Database Head</h3>
+                <p className="project-subtext">Nov 2021–Feb 2022</p>
+                <ul>
+                  <li>Maintained registration, participant, attendance, and feedback records.</li>
+                  <li>Coordinated certificate preparation and distribution, keeping participant and event records accurate.</li>
+                </ul>
+              </div>
+            </article>
+          </div>
+          <div className="grid-two credential-grid">
+            <article className="panel content-card">
+              <p className="detail-label">Award</p>
+              <div className="case-study-block">
+                <h3>ISTE Best Student Award 2023</h3>
+                <p>Presented at the ISTE Student Convention 2023, GNA University, Punjab.</p>
+                <p className="certificate-note">Certificate link to be added.</p>
+              </div>
+            </article>
+            <article className="panel content-card">
+              <p className="detail-label">Certificates</p>
+              <div className="case-study-block">
+                <h3>Organising</h3>
+                <ul className="certificate-list">
+                  <li>RRR to EnvironQuest · Mar 2023 <span>(link to be updated)</span></li>
+                  <li>Five Days National Workshop · Jul 2022 <span>(link to be updated)</span></li>
+                  <li>ISTE Orientation 2021 · Dec 2021 <span>(link to be updated)</span></li>
+                </ul>
+              </div>
+              <div className="case-study-block">
+                <h3>Learning</h3>
+                <ul className="certificate-list">
+                  <li>
+                    <a className="certificate-link" href="https://ninjasfiles.s3.amazonaws.com/certificate141048825e6286a411998362029b7d04d95c641.pdf" target="_blank" rel="noreferrer">Coding Ninjas · Advanced Web Development</a> · Jun 2021
+                  </li>
+                  <li>
+                    <a className="certificate-link" href="https://ninjasfiles.s3.amazonaws.com/certificate14082542d792014eae3bde5809a0a3ac946553b.pdf" target="_blank" rel="noreferrer">Coding Ninjas · Object Oriented Programming in Java</a> · Jun 2021
+                  </li>
+                </ul>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section id="work" className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">05 / Engineering Work</p>
+            <p className="section-tag">06 / Engineering Work</p>
             <h2>
               Case studies from the backend systems I have built and improved.
             </h2>
@@ -556,7 +747,7 @@ function App() {
 
         <section className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">06 / Toolkit</p>
+            <p className="section-tag">07 / Toolkit</p>
             <h2>Tools I trust for stable backend work.</h2>
           </div>
           <div className="tool-columns">
@@ -575,7 +766,7 @@ function App() {
 
         <section className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">07 / Engineering Principles</p>
+            <p className="section-tag">08 / Engineering Principles</p>
             <h2>How I think when building backend systems.</h2>
           </div>
           <div className="card-grid principles-grid">
@@ -593,7 +784,7 @@ function App() {
 
         <section id="contact" className="content-section reveal">
           <article className="panel contact-panel">
-            <p className="section-tag">08 / Contact</p>
+            <p className="section-tag">09 / Contact</p>
             <h2>
               Looking for someone who builds dependable systems with care?
             </h2>
@@ -604,7 +795,7 @@ function App() {
             <div className="contact-links">
               <a href="mailto:riyasethi721@gmail.com">riyasethi721@gmail.com</a>
               <a
-                href="https://www.linkedin.com/in/riya-sethi-45402522a/"
+                href="https://www.linkedin.com/in/riyasethi13/"
                 target="_blank"
                 rel="noreferrer"
               >

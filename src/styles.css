@@ -448,6 +448,32 @@ main {
   color: var(--muted) !important;
 }
 
+.credential-grid {
+  margin-top: 1.3rem;
+}
+
+.certificate-list {
+  margin: 0.6rem 0 0;
+  padding-left: 1.1rem;
+  color: var(--muted);
+}
+
+.certificate-list li + li {
+  margin-top: 0.5rem;
+}
+
+.certificate-list span,
+.certificate-note {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+
+.certificate-link {
+  color: var(--accent-strong);
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
 .case-study-block {
   margin-top: 1rem;
 }
