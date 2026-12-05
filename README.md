@@ -2,7 +2,7 @@
 
 Personal portfolio website built with React and Vite.
 
-This portfolio highlights my backend engineering experience across integrations, AI knowledge systems, enterprise tooling, and production-focused backend work.
+This portfolio highlights my software engineering experience across product features, integrations, AI knowledge systems, developer tooling, workflow automation, and production support.
 
 ## Live Site
 

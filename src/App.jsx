@@ -336,18 +336,17 @@ const skills = [
 ];
 
 const profileTags = [
-  "Clean",
+  "Quality-Driven",
   "Reliable",
-  "Empathetic",
+  "Evidence-Led",
   "Structured",
   "Team-Oriented",
-  "Quality-Driven",
 ];
 
 const principles = [
   {
     title: "Reliability First",
-    text: "Backend systems should behave predictably under failure. I think carefully about edge cases like API limits, inconsistent external data, and partial failures.",
+    text: "Software should behave predictably under failure. I think carefully about edge cases like API limits, inconsistent external data, and partial failures.",
   },
   {
     title: "Simplicity",
@@ -468,11 +467,10 @@ function App() {
       <main id="home">
         <section className="hero panel reveal">
           <div className="hero-copy">
-            <p className="eyebrow">Backend Software Engineer</p>
-            <h1>Reliable systems. Clean engineering. Thoughtful execution.</h1>
+            <p className="eyebrow">Software Engineer</p>
+            <h1>Solving real problems. Building reliable software. Automating workflows.</h1>
             <p className="hero-text">
-              I build backend systems, integrations, and AI-powered workflows
-              that help teams move faster with confidence.
+              I build and improve product features, integrations, and AI-powered workflows that help teams move faster with confidence.
             </p>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
@@ -487,15 +485,15 @@ function App() {
             <p className="card-label">Selected Impact</p>
             <ul className="focus-list">
               <li>
-                900+ accounting mappings added or enhanced at Truto
+                900+ accounting APIs mappings added or enhanced at Truto
               </li>
-              <li>40+ enterprise integrations at Springworks</li>
+              <li>Built and managed 40+ enterprise integrations at Springworks</li>
               <li>
                 AI retrieval response time reduced by about 40% at Chat Aid
               </li>
                <li>AI knowledge systems with permissions and retrieval logic</li>
               <li>
-                Ownership across shipping, debugging, and reliability in small
+                Ownership across designing, shipping, debugging, and reliability in small
                 teams
               </li>
             </ul>
@@ -505,7 +503,7 @@ function App() {
         <section className="intro-grid reveal">
           <article className="panel intro-card">
             <p className="section-tag">01 / About</p>
-            <h2>Backend-first, but always thinking about the whole system.</h2>
+            <h2>Taking features from problem to production.</h2>
             <p>
               I enjoy building systems that remain reliable under real-world
               constraints. My work is centered on integrations, backend
@@ -527,18 +525,18 @@ function App() {
           <div className="section-heading">
             <p className="section-tag">02 / Profile</p>
             <h2>
-              Designing backend systems that feel dependable, maintainable, and
-              team-friendly.
+              Building useful software across systems, tools, and workflows.
             </h2>
           </div>
           <div className="grid-two">
             <article className="panel content-card">
               <p>
-                I am a backend-focused software engineer with experience in
-                Node.js, integrations, automation systems, and AI-powered
-                knowledge platforms. Working in startup environments has shaped
-                how I build: structured, collaborative, and deeply focused on
-                quality.
+                I am a software engineer who has taken product features from
+                implementation through rollout and production support. My
+                experience includes Node.js, integrations, automation systems,
+                and AI-powered knowledge platforms. Working in startup
+                environments has shaped how I build: structured, collaborative,
+                and deeply focused on quality.
               </p>
               <p>
                 I like untangling complex moving parts, improving reliability,
@@ -571,7 +569,7 @@ function App() {
         <section id="strengths" className="content-section reveal">
           <div className="section-heading">
             <p className="section-tag">03 / Strengths</p>
-            <h2>A clean, organized way of building backend systems.</h2>
+            <h2>Strengths across systems, tools, and product delivery.</h2>
           </div>
           <div className="card-grid">
             {strengths.map((strength, index) => (
@@ -701,7 +699,7 @@ function App() {
           <div className="section-heading">
             <p className="section-tag">06 / Engineering Work</p>
             <h2>
-              Case studies from the backend systems I have built and improved.
+              Case studies from the features, tools, and systems I have built and improved.
             </h2>
           </div>
           <div className="project-grid">
@@ -748,7 +746,7 @@ function App() {
         <section className="content-section reveal">
           <div className="section-heading">
             <p className="section-tag">07 / Toolkit</p>
-            <h2>Tools I trust for stable backend work.</h2>
+            <h2>Tools I use to build and support software.</h2>
           </div>
           <div className="tool-columns">
             {skills.map((group) => (
@@ -767,7 +765,7 @@ function App() {
         <section className="content-section reveal">
           <div className="section-heading">
             <p className="section-tag">08 / Engineering Principles</p>
-            <h2>How I think when building backend systems.</h2>
+            <h2>How I approach building systems that works in practice.</h2>
           </div>
           <div className="card-grid principles-grid">
             {principles.map((principle) => (
