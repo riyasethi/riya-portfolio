@@ -1,12 +1,80 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 
 const navItems = [
   { label: "About", href: "#about" },
   { label: "Strengths", href: "#strengths" },
   { label: "Experience", href: "#experience" },
-  { label: "Background", href: "#background" },
   { label: "Engineering Work", href: "#work" },
+  { label: "Background", href: "#background" },
   { label: "Contact", href: "#contact" },
+];
+const technicalCertificates = [
+  {
+    title: "AWS Academy Introduction to Cloud",
+    issuer: "AWS Training and Certification",
+    year: "April 2022",
+    thumbnail: "/certificates/aws-academy-introduction-to-cloud-thumb.jpg",
+    image: "/certificates/aws-academy-introduction-to-cloud.jpg",
+    verificationUrl: "https://www.credly.com/go/eRf8NGTg",
+  },
+  {
+    title: "Advanced Web Development",
+    issuer: "Coding Ninjas",
+    year: "June 2021",
+    thumbnail: "/certificates/advanced-web-development-thumb.jpg",
+    image: "/certificates/advanced-web-development.jpg",
+    verificationUrl:
+      "https://certificate.codingninjas.com/verify/8b2b9513b64a93c6",
+  },
+  {
+    title: "Object Oriented Programming in Java",
+    issuer: "Coding Ninjas",
+    year: "June 2021",
+    thumbnail: "/certificates/oop-java-thumb.jpg",
+    image: "/certificates/oop-java.jpg",
+    verificationUrl:
+      "https://certificate.codingninjas.com/verify/753fe0a4e3df2693",
+  },
+  {
+    title: "Introduction to Python",
+    issuer: "Coding Ninjas",
+    year: "January 2021",
+    thumbnail: "/certificates/introduction-to-python-thumb.jpg",
+    image: "/certificates/introduction-to-python.jpg",
+    verificationUrl:
+      "https://students.codingninjas.com/verify/a5418189ba7e843c",
+  },
+];
+
+const eventCertificates = [
+  {
+    title: "RRR to EnvironQuest",
+    issuer: "Chitkara University · ISTE",
+    year: "March 2023",
+    thumbnail: "/certificates/rrr-environquest-thumb.jpg",
+    image: "/certificates/rrr-environquest.jpg",
+  },
+  {
+    title: "Five Days National Workshop on Energy Conversion and Storage Devices",
+    issuer: "Chitkara University · ISTE",
+    year: "July 2022",
+    thumbnail: "/certificates/five-day-energy-thumb.jpg",
+    image: "/certificates/five-day-energy.jpg",
+  },
+  {
+    title: "ISTE Student Chapter Orientation",
+    issuer: "Chitkara University · ISTE",
+    year: "December 2021",
+    thumbnail: "/certificates/iste-orientation-2021-thumb.jpg",
+    image: "/certificates/iste-orientation-2021.jpg",
+  },
+  {
+    title: "Five Days Hands-On Workshop on Patent Filing",
+    issuer: "Chitkara University · ISTE",
+    year: "October 2021",
+    thumbnail: "/certificates/five-day-patent-thumb.jpg",
+    image: "/certificates/five-day-patent.png",
+  },
 ];
 
 const strengths = [
@@ -26,7 +94,7 @@ const strengths = [
     title: "AI Knowledge Systems",
     text: "Improved ingestion and permission-aware retrieval for workplace AI products, including a roughly 40% response-time reduction at Chat Aid.",
   },
-    {
+  {
     title: "Evidence-Led Debugging",
     text: "Investigated customer and production issues with logs, provider APIs, and sandbox checks, then verified fixes before rollout.",
   },
@@ -46,10 +114,10 @@ const experiences = [
     bullets: [
       "Led Truto's CLI, a full platform interface with dashboard-equivalent capabilities. Added LLM-powered integration and mapping builders, schema discovery, safer apply previews, retries, and coverage checks.",
       "Expanded accounting API coverage by adding or deepening more than 900 mappings across providers such as NetSuite, QuickBooks, and Xero.",
-      "Built 15+ reusable historical backfill jobs and resolved provider-specific sync issues, including NetSuite tax support and timezone boundaries.",
+      "Built 15+ backfill sync jobs for platforms including Salesforce, Jira, Slack, HubSpot, Microsoft Teams and Google Drive.",
+      "Handled customer-specific integration requests, delivering tailored fixes and enhancements across sync workflows, NetSuite tax support, timezone handling, and provider-specific requirements.",
       "Shipped platform capabilities spanning tenant management, OAuth connection flows, and a customer-facing audit log.",
-      "Diagnosed a Slack reconnect loop affecting 65 customer accounts and restored the integrations catalogue after hitting a D1 query limit.",
-      "Found and fixed CLI security flaws involving JSONata code execution and server-side request forgery (SSRF).",
+      "Resolved critical production issues, including a Slack OAuth refresh loop affecting 65 customer accounts and a Cloudflare D1 query-limit issue that disrupted the integrations catalogue."
     ],
   },
   {
@@ -71,13 +139,12 @@ const experiences = [
     company: "Springworks",
     period: "Aug 2024 - May 2025",
     summary:
-      "Built integrations and data pipelines for AI and enterprise workflow products across fast-moving requirements. Supported backend automation for backgorung verification workflows.",
+      "Built integrations and data pipelines for AI and enterprise workflow products across fast-moving requirements. Supported backend automation for backgorund verification workflows.",
     bullets: [
+      "Automated campaign creation and verifier email initiation for AI-validated employment checks, eliminating 764 manual operations (about 45% of cases) within four days of release.",
+      "Automated error-review task creation and assignment for 160+ daily errors, routing tasks to responsible agents and eliminating manual follow-ups.",
+      "Built marketplace apps for Keka and Zoho People so customers could install and send employee data directly from their HR platform into SpringVerify.",
       "Helped grow the integration catalog past 40 providers across HR, CRM, ticketing, file storage, and knowledge tools.",
-      "Automated campaign initiation for AI-validated employment checks, removing 764 manual operations (about 45% of cases) within four days of release.",
-      "Connected verification errors to task allocation, routing work for 160+ daily cases to the responsible agent and cutting manual follow-ups.",
-      "Unblocked operations with controlled billing-review status overrides and automatic assignment of processed verification emails to the right team.",
-      "Built marketplace apps for Keka and Zoho People so customers could install the integrations directly from their HR platform and send employee data into SpringVerify",
       "Reworked HubSpot document ingestion to sync changes incrementally, turning a roughly two-day run into 30–40 minutes.",
       "Streamlined redundant MongoDB writes, taking storage usage from 50 GB down to 7 GB.",
       "Worked with customer-facing teams on enterprise onboarding and integration setup issues.",
@@ -89,7 +156,7 @@ const experiences = [
     company: "Springworks",
     period: "Aug 2023 - Aug 2024",
     summary:
-      "Joined the product engineering team and contributed to Trivia and Albus, Springworks' AI-powered workplace knowledge assistant.",
+      "Joined the product engineering team and contributed to backend development, integrations, and AI-powered workplace products, including Trivia and Albus.",
     bullets: [
       "Earned an early full-time offer in May 2024 following strong internship performance.",
       "Standardized integration architecture, reducing new integration development time to 4-5 hours.",
@@ -108,125 +175,134 @@ const caseStudies = [
     description:
       "Owned Truto's full platform interface from the terminal, with the same capabilities as its dashboard plus LLM-powered integration and unified-mapping generation.",
     chips: [
-      "Node.js",
+      "TypeScript",
+      "Bun",
+      "CLI Development",
       "Generative AI",
-      "API Development",
       "Developer Tools",
       "Automation",
-      "Security Engineering",
+      "Application Security",
     ],
     challenges: [
       "Discovering useful provider schemas and documentation across inconsistent APIs",
-      "Adding methods without overwriting existing integration configuration",
-      "Making generated output safer and more reliable to apply",
+      "Generating and updating configurations without overwriting existing work",
+      "Making AI-generated output reliable, verifiable, and safe to apply",
     ],
     approach: [
-      "Built schema and documentation discovery, LLM-powered unified-mapping generation, and local embedding-based references",
-      "Added incremental generation, transient API retries, endpoint-matched coverage checks, and apply previews",
-      "Addressed JSONata code-execution and documentation-fetch SSRF risks",
+      "Built deeper schema and documentation discovery, plus AI-assisted integration and unified-mapping generation",
+      "Introduced local ONNX embeddings, API retries, incremental generation, endpoint-matched coverage checks, and apply previews",
+      "Fixed JSONata remote-code execution and documentation-fetch SSRF vulnerabilities",
     ],
     impact:
-      "Released several CLI versions and supported integration development across the Truto platform.",
+      "Owned the CLI through 34 releases, from v0.22.1 to v1.0.37, supporting integration development across the platform.",
   },
   {
     eyebrow: "Truto",
-    meta: "900+ accounting mappings",
+    meta: "Accounting integrations · 18 platforms",
     title: "Unified Accounting API Coverage",
     description:
-      "Expanded accounting coverage by researching provider APIs and adding or deepening unified data mappings across new and existing integrations.",
+      "Expanded Truto's unified accounting API by building new provider integrations and extending existing ones to support more accounting resources and customer workflows.",
     chips: [
       "REST APIs",
-      "Accounting Integrations",
+      "API Integrations",
       "Data Mapping",
+      "Accounting Systems",
       "Sandbox Testing",
-      "Data Synchronization"    ],
+      "Data Synchronization",
+    ],
     challenges: [
-      "Provider APIs differed in available resources, fields, and write behaviour",
-      "Customer workflows depended on provider-specific details such as tax, sync windows, and deleted records",
-      "Coverage needed to grow without breaking existing mappings",
+      "Provider APIs differed in resources, fields, authentication, and write behaviour",
+      "Customer workflows required provider-specific handling for tax, incremental sync, and deleted records",
+      "New mappings had to remain consistent with existing unified models",
     ],
     approach: [
       "Researched provider API behaviour and mapped supported data to unified accounting models",
-      "Added coverage for eight new integrations and deepened eleven existing integrations",
-      "Implemented each provider's unified API mappings and validated them against its sandbox account.",
+      "Added coverage for eight new integrations and deepened eleven existing integrations including NetSuite, QuickBooks, Xero, Sage Intacct and Business Central",
+      "Implemented and validated provider-specific mappings against their sandbox accounts.",
     ],
     impact:
-      "Added or enhanced 900+ data mappings, broadening accounting coverage across the unified API.",
+      "Expanded accounting coverage across 18 new and existing provider integrations, including complex NetSuite tax and synchronization requirements.",
   },
   {
     eyebrow: "Truto",
-    meta: "Backend + dashboard",
+    meta: "Backend + dashboard · Production feature",
     title: "Customer-Facing Audit Log",
     description:
-      "Built an audit-log feature that helps administrators review important account and platform activity from a searchable dashboard.",
+      "Built a customer-facing audit log that gives administrators visibility into important account and platform activity through a searchable dashboard.",
     chips: [
       "Backend APIs",
-      "Cloud Infrastructure",
       "Audit Logging",
+      "Cloud Infrastructure",
       "Admin Tools",
-      "Search & Export",
+      "Dashboard Development",
     ],
     challenges: [
-      "Capturing account and administrative events across backend flows",
-      "Making audit history useful to admins without exposing unrelated activity",
-      "Connecting persistent storage, filters, export, and documentation",
+      "Capturing relevant account and administrative events across backend workflows",
+      "Making audit history useful without exposing unrelated activity",
+      "Connecting event storage, API access, and the dashboard experience",
     ],
     approach: [
-      "Added audit-event storage and API support",
-      "Built a searchable and filterable dashboard page with CSV export",
-      "Documented the event types and audit-log workflow",
+      "Implemented audit-event storage and backend API support",
+      "Built the dashboard experience for administrators to review and search activity",
+      "Documented event types and the audit-log workflow",
     ],
     impact:
-      "The first phase shipped to production in November 2026.",
+      "The first phase of the customer-facing audit log shipped to production in November 2026.",
   },
   {
     eyebrow: "Springworks",
-    meta: "40+ Integrations",
+    meta: "40+ integrations",
     title: "Integration Platform",
     description:
-      "Built and maintained integrations connecting enterprise tools with AI knowledge systems across HRMS, CRM, knowledge base, and file storage platforms including Jira, Confluence, Notion, HubSpot, SharePoint and Dropbox.",
+      "Built and maintained integrations connecting enterprise applications to AI-powered workplace knowledge systems across HRMS, CRM, ticketing, collaboration, and file-storage platforms.",
     chips: [
+      "Node.js",
+      "API Integrations",
       "OAuth",
-      "Pagination",
-      "Rate Limits",
-      "Sync Pipelines",
+      "Pagination & Rate Limits",
+      "Incremental Sync",
+      "Data Pipelines",
       "Multi-Tenant Isolation",
     ],
     challenges: [
-      "Handling different OAuth patterns across providers",
-      "Managing pagination, rate limits, and large-scale data synchronization",
-      "Ensuring strict multi-tenant data isolation across ingestion flows",
+      "Handling different authentication, pagination, and rate-limiting behaviours across providers",
+      "Synchronizing large volumes of changing documents efficiently",
+      "Maintaining strict customer data isolation across ingestion workflows",
     ],
     approach: [
-      "Designed a modular architecture separating auth, data retrieval, sync, and AI ingestion",
-      "Standardized integration patterns, reducing duplication and enabling new integrations to be built in 4–5 hours.",
-      "Introduced incremental sync so only updated data was processed",
+      "Built and maintained 40+ integrations, including Jira, Confluence, Notion, HubSpot, SharePoint, and Dropbox",
+      "Standardized integration architecture, reducing the development time for new integrations to approximately 4–5 hours",
+      "Introduced incremental ingestion and resolved cross-customer data-isolation issues",
     ],
+    impact:
+      "Reduced HubSpot ingestion time from 2 days to 30–40 minutes through incremental processing.",
   },
   {
     eyebrow: "Chat Aid",
     meta: "Microsoft Graph",
     title: "Microsoft Teams Integration",
     description:
-      "Built the Microsoft Teams integration that enabled the AI assistant to retrieve knowledge from Teams messages across private channels, public channels, group chats, and meeting chats, while enforcing strict permission controls to ensure data from private sources is only accessible to authorized users.",
+      "Built the Microsoft Teams integration end-to-end, enabling an AI assistant to retrieve organizational knowledge from Teams conversations while respecting user permissions.",
     chips: [
       "Microsoft Graph APIs",
       "OAuth",
+      "Webhooks",
       "Queue Workers",
       "Rate Limits",
-      "Incremental Sync",
-      "Permission Management",
+      "Access Control",
     ],
     challenges: [
-      "Handling Microsoft Graph API rate limits reliably",
-      "Keeping message synchronization consistent in background processing",
-      "Ensuring permission-aware retrieval for enterprise data security",
+      "Handling Microsoft Graph API rate limits and asynchronous synchronization",
+      "Keeping messages and conversations consistent across background sync workflows",
+      "Ensuring private organizational content was accessible only to authorized users",
     ],
     approach: [
-      "Integrated Microsoft Graph APIs with OAuth authentication",
-      "Built background workers to synchronize messages and files asynchronously",
-      "Added permission checks so retrieved content matched user access rules",
+      "Integrated Microsoft Graph APIs and webhooks with OAuth authentication",
+      "Built queue-based background synchronization for channels and chats",
+      "Implemented permission-aware retrieval so results respected the requesting user's access",
     ],
+    impact:
+      "Enabled knowledge retrieval across public and private channels, group chats, and meeting chats with permission-aware access controls.",
   },
   {
     eyebrow: "Chat Aid",
@@ -235,6 +311,7 @@ const caseStudies = [
     description:
       "Built a system that allowed admins to provide trusted question-answer documentation directly, without requiring access to their external tools, and control exactly who could access that knowledge.",
     chips: [
+      "Node.js",
       "Access Control",
       "Authorization",
       "Scoped Data Access",
@@ -252,52 +329,73 @@ const caseStudies = [
     ],
   },
   {
-    eyebrow: "Springworks Freelance",
-    meta: "Verification Automation",
+    eyebrow: "Springworks",
+    meta: "Employment verification · Workflow automation",
     title: "Automated Verification Workflow",
     description:
-      "Designed backend automation for employment verification workflows, enabling AI-validated cases to progress without manual intervention and eliminating ~764 manual operations (~45% of cases) within 4 days of release.",
-    chips: ["Workflow Automation", "Task Routing", "Operational Tooling"],
-    challenges: [
-      "Manual review steps were slowing down otherwise straightforward workflows",
-      "Operational teams needed clearer routing and review paths when exceptions happened",
-      "Automation had to support internal productivity without breaking verification flow correctness",
-    ],
-    approach: [
-      "Built automation for employment verification workflow progression",
-      "Implemented task routing and error review flows for operational teams",
-      "Improved internal tooling to reduce repetitive processing work and clarify next actions",
-    ],
-  },
-  {
-    eyebrow: "Springworks Freelance",
-    meta: "Workflow Automation",
-    title: "Error Review Task System",
-    description:
-      "Built an automated error review task system that creates and assigns resolution tasks whenever verification errors are raised, eliminating manual follow-ups and improving turnaround for 160+ daily error cases.",
+      "Automated employment-verification campaign initiation so AI-validated cases could progress without manual operational intervention.",
     chips: [
-      "Task Allocation",
+      "Node.js",
       "Workflow Automation",
-      "Queue Systems",
+      "Backend Systems",
+      "Task Routing",
       "Operational Tooling",
     ],
     challenges: [
-      "Errors raised by QC teams were not tied to actionable tasks, leading to delays in resolution",
-      "Teams relied on manual Slack follow-ups to get errors fixed, creating inefficiencies",
-      "QC workflows were blocked since tasks could not be completed until errors were resolved",
+      "AI-validated checks still required manual campaign review and activation",
+      "Manual steps delayed verifier communication and workflow progression",
+      "Automation had to preserve the existing verification process and exception handling",
     ],
     approach: [
-      "Integrated error handling with the internal task allocation system to automatically create review tasks",
-      "Implemented assignment logic based on agent availability, routing tasks to the responsible user or fallback team members",
-      "Automated task lifecycle by closing reporter tasks on error creation and restoring them once the error was resolved",
+      "Automated campaign creation for eligible AI-validated employment checks",
+      "Triggered verifier communication without requiring manual campaign activation",
+      "Updated workflow progression to support automated handling of validated cases",
     ],
+    impact:
+      "Eliminated approximately 764 manual operations, around 45% of cases, within four days of release.",
+  },
+  {
+    eyebrow: "Springworks",
+    meta: "Error cases · Task automation",
+    title: "Error Review Task System",
+    description:
+      "Connected verification error handling with the internal task-allocation system to automatically create and assign actionable review tasks.",
+    chips: [
+      "Node.js",
+      "Workflow Automation",
+      "Queue Systems",
+      "Task Routing",
+      "Operational Tooling",
+    ],
+    challenges: [
+      "Quality-control errors were not consistently connected to actionable resolution tasks",
+      "Teams relied on manual Slack follow-ups to get errors resolved",
+      "Task ownership and availability affected the time required to resolve errors",
+    ],
+    approach: [
+      "Integrated error handling with the internal task-allocation engine to create review tasks automatically",
+      "Assigned tasks to responsible agents, with fallback routing based on availability",
+      "Automated task lifecycle updates when errors were raised and subsequently resolved",
+    ],
+    impact:
+      "Automated task routing for 160+ daily error cases, eliminating manual follow-ups and making ownership clearer for operational teams.",
   },
 ];
 
 const skills = [
   {
     title: "Backend",
-    items: ["Node.js", "TypeScript", "Express", "Java", "REST APIs", "GraphQL", "OAuth", "Webhooks", "Microservices"],
+    items: [
+      "Node.js",
+      "TypeScript",
+      "Express",
+      "Java",
+      "REST APIs",
+      "GraphQL",
+      "OAuth",
+      "Webhooks",
+      "Microservices",
+    ],
   },
   {
     title: "Data",
@@ -337,25 +435,9 @@ const skills = [
 
 const profileTags = [
   "Quality-Driven",
-  "Reliable",
   "Evidence-Led",
   "Structured",
   "Team-Oriented",
-];
-
-const principles = [
-  {
-    title: "Reliability First",
-    text: "Software should behave predictably under failure. I think carefully about edge cases like API limits, inconsistent external data, and partial failures.",
-  },
-  {
-    title: "Simplicity",
-    text: "I prefer architectures that teams can understand, maintain, and extend without unnecessary complexity.",
-  },
-  {
-    title: "Automation",
-    text: "I value automation when it clearly reduces repetitive work and improves team efficiency, but only when it keeps systems understandable and reliable.",
-  },
 ];
 
 const themeKey = "riya-portfolio-theme";
@@ -378,6 +460,11 @@ function getPreferredTheme() {
 function App() {
   const [theme, setTheme] = useState(getPreferredTheme);
   const [menuOpen, setMenuOpen] = useState(false);
+  const [selectedCertificate, setSelectedCertificate] = useState(null);
+  const [selectedCaseStudy, setSelectedCaseStudy] = useState(null);
+  const certificateDialogRef = useRef(null);
+  const caseStudyDialogRef = useRef(null);
+  const previousFocusRef = useRef(null);
 
   useEffect(() => {
     document.documentElement.dataset.theme = theme;
@@ -402,22 +489,40 @@ function App() {
   }, []);
 
   useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            entry.target.classList.add("is-visible");
-            observer.unobserve(entry.target);
-          }
-        });
-      },
-      { threshold: 0.18 },
-    );
+    const revealElements = new Set(document.querySelectorAll(".reveal"));
+    let frameId = 0;
 
-    const revealElements = document.querySelectorAll(".reveal");
-    revealElements.forEach((element) => observer.observe(element));
+    const revealVisibleElements = () => {
+      frameId = 0;
+      const triggerHeight = window.innerHeight * 0.1;
 
-    return () => observer.disconnect();
+      revealElements.forEach((element) => {
+        const rect = element.getBoundingClientRect();
+        const visibleHeight =
+          Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, 0);
+
+        if (visibleHeight >= triggerHeight) {
+          element.classList.add("is-visible");
+          revealElements.delete(element);
+        }
+      });
+    };
+
+    const scheduleRevealCheck = () => {
+      if (!frameId) {
+        frameId = window.requestAnimationFrame(revealVisibleElements);
+      }
+    };
+
+    window.addEventListener("scroll", scheduleRevealCheck, { passive: true });
+    window.addEventListener("resize", scheduleRevealCheck);
+    scheduleRevealCheck();
+
+    return () => {
+      window.removeEventListener("scroll", scheduleRevealCheck);
+      window.removeEventListener("resize", scheduleRevealCheck);
+      window.cancelAnimationFrame(frameId);
+    };
   }, []);
 
   useEffect(() => {
@@ -425,11 +530,103 @@ function App() {
     return () => document.body.classList.remove("menu-open");
   }, [menuOpen]);
 
+  useEffect(() => {
+    if (!selectedCertificate) {
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    certificateDialogRef.current?.querySelector(".certificate-modal-close")?.focus();
+
+    const handleDialogKeydown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedCertificate(null);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = certificateDialogRef.current?.querySelectorAll(
+          'button:not([disabled]), a[href]'
+        );
+        if (!focusable?.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleDialogKeydown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleDialogKeydown);
+      previousFocusRef.current?.focus?.();
+    };
+  }, [selectedCertificate]);
+
+  useEffect(() => {
+    if (!selectedCaseStudy) {
+      return undefined;
+    }
+
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    caseStudyDialogRef.current?.querySelector(".case-study-close")?.focus();
+
+    const handleDialogKeydown = (event) => {
+      if (event.key === "Escape") {
+        setSelectedCaseStudy(null);
+        return;
+      }
+
+      if (event.key === "Tab") {
+        const focusable = caseStudyDialogRef.current?.querySelectorAll(
+          'button:not([disabled]), a[href]'
+        );
+        if (!focusable?.length) return;
+
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (event.shiftKey && document.activeElement === first) {
+          event.preventDefault();
+          last.focus();
+        } else if (!event.shiftKey && document.activeElement === last) {
+          event.preventDefault();
+          first.focus();
+        }
+      }
+    };
+
+    document.addEventListener("keydown", handleDialogKeydown);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      document.removeEventListener("keydown", handleDialogKeydown);
+      previousFocusRef.current?.focus?.();
+    };
+  }, [selectedCaseStudy]);
+
   const toggleTheme = () => {
     setTheme((currentTheme) => (currentTheme === "dark" ? "light" : "dark"));
   };
 
   const closeMenu = () => setMenuOpen(false);
+
+  const openCertificate = (certificate) => {
+    previousFocusRef.current = document.activeElement;
+    setSelectedCertificate(certificate);
+  };
+
+  const openCaseStudy = (project) => {
+    previousFocusRef.current = document.activeElement;
+    setSelectedCaseStudy(project);
+  };
 
   return (
     <div className="app-shell">
@@ -468,10 +665,10 @@ function App() {
         <section className="hero panel reveal">
           <div className="hero-copy">
             <p className="eyebrow">Software Engineer</p>
-            <h1>Solving real problems. Building reliable software. Automating workflows.</h1>
-            <p className="hero-text">
-              I build and improve product features, integrations, and AI-powered workflows that help teams move faster with confidence.
-            </p>
+            <h1>
+              Solving real problems. Building reliable software. Automating
+              workflows.
+            </h1>
             <div className="hero-actions">
               <a className="button button-primary" href="#work">
                 View Engineering Work
@@ -484,82 +681,70 @@ function App() {
           <aside className="hero-card">
             <p className="card-label">Selected Impact</p>
             <ul className="focus-list">
+              <li>900+ API mappings added or enhanced at Truto</li>
               <li>
-                900+ accounting APIs mappings added or enhanced at Truto
+                Built and managed 40+ enterprise integrations at Springworks
               </li>
-              <li>Built and managed 40+ enterprise integrations at Springworks</li>
               <li>
-                AI retrieval response time reduced by about 40% at Chat Aid
+                Reduced AI Chatbot response time by ~40% through improvements to document
+                filtering and permission checks
               </li>
-               <li>AI knowledge systems with permissions and retrieval logic</li>
+              <li>Built AI knowledge systems with permissions and retrieval logic</li>
               <li>
-                Ownership across designing, shipping, debugging, and reliability in small
-                teams
+                End-to-end ownership across design, implementation, production
+                debugging, and reliability
               </li>
             </ul>
           </aside>
         </section>
 
-        <section className="intro-grid reveal">
-          <article className="panel intro-card">
-            <p className="section-tag">01 / About</p>
-            <h2>Taking features from problem to production.</h2>
-            <p>
-              I enjoy building systems that remain reliable under real-world
-              constraints. My work is centered on integrations, backend
-              services, and AI knowledge systems that connect tools, data, and
-              people in useful ways.
-            </p>
-          </article>
-          <article className="panel intro-card signature-card">
-            <p className="section-tag">Personal Signature</p>
-            <div className="trait-grid">
-              {profileTags.map((tag) => (
-                <span key={tag}>{tag}</span>
-              ))}
-            </div>
-          </article>
-        </section>
-
         <section id="about" className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">02 / Profile</p>
-            <h2>
-              Building useful software across systems, tools, and workflows.
-            </h2>
+            <p className="section-tag">01 / About</p>
+            <h2>Taking features from problem to production.</h2>
           </div>
-          <div className="grid-two">
+          <div className="grid-two about-grid">
             <article className="panel content-card">
               <p>
-                I am a software engineer who has taken product features from
-                implementation through rollout and production support. My
-                experience includes Node.js, integrations, automation systems,
-                and AI-powered knowledge platforms. Working in startup
-                environments has shaped how I build: structured, collaborative,
-                and deeply focused on quality.
+                I'm a software engineer who enjoys building products and solving
+                complex engineering problems. My experience spans backend
+                systems, third-party integrations, developer tooling,
+                automation, and AI-powered applications.
               </p>
               <p>
-                I like untangling complex moving parts, improving reliability,
-                and turning messy workflows into systems that are easier for
-                teams to trust and maintain.
+                I've worked across the engineering lifecycle, from understanding
+                requirements and designing solutions to implementation,
+                deployment, and production debugging. I enjoy improving system
+                reliability and building solutions that are practical,
+                maintainable, and scalable.
               </p>
+              <p>
+                Working in startup environments has shaped how I build:
+                structured, collaborative, and deeply focused on quality.
+              </p>
+              <div className="signature-block">
+                <p className="detail-label">Personal Signature</p>
+                <div className="trait-grid">
+                  {profileTags.map((tag) => (
+                    <span key={tag}>{tag}</span>
+                  ))}
+                </div>
+              </div>
             </article>
             <article className="panel detail-stack">
-              <div>
+              <div className="detail-group">
                 <p className="detail-label">Core Stack</p>
-                <p>Node.js, Express, MongoDB, MySQL, Redis</p>
-              </div>
-              <div>
-                <p className="detail-label">Strength Areas</p>
                 <p>
-                  APIs, Integrations, Enterprise Permissions, AI Pipelines,
-                  Background Processing
+                  Node.js, TypeScript, JavaScript, Express.js, React, MongoDB,
+                  SQL, Redis, AWS, Cloudflare
                 </p>
               </div>
-              <div>
-                <p className="detail-label">Work Style</p>
+              <div className="detail-group">
+                <p className="detail-label">Strength Areas</p>
                 <p>
-                  Collaborative, detail-conscious, evidence-led debugging, and production-minded engineering
+                  Backend Systems, API Integrations, Developer Tooling, CLI
+                  Development, Automation, AI-Powered Applications, Production
+                  Reliability
                 </p>
               </div>
             </article>
@@ -568,7 +753,7 @@ function App() {
 
         <section id="strengths" className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">03 / Strengths</p>
+            <p className="section-tag">02 / Strengths</p>
             <h2>Strengths across systems, tools, and product delivery.</h2>
           </div>
           <div className="card-grid">
@@ -584,7 +769,7 @@ function App() {
 
         <section id="experience" className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">04 / Experience</p>
+            <p className="section-tag">03 / Experience</p>
             <h2>
               Progress shaped by ownership, production learning, and teamwork.
             </h2>
@@ -597,10 +782,11 @@ function App() {
               >
                 <div className="timeline-head">
                   <div>
-                    <h3>{experience.role}</h3>
-                    <p>{experience.company}</p>
+                    <h3>
+                      {experience.role} @ {experience.company}
+                    </h3>
+                    <p>{experience.period}</p>
                   </div>
-                  <span>{experience.period}</span>
                 </div>
                 <p>{experience.summary}</p>
                 <ul>
@@ -613,139 +799,208 @@ function App() {
           </div>
         </section>
 
-        <section id="background" className="content-section reveal">
-          <div className="section-heading">
-            <p className="section-tag">05 / Background</p>
-            <h2>Education, leadership, and recognition.</h2>
-          </div>
-          <div className="grid-two">
-            <article className="panel content-card">
-              <p className="detail-label">Education</p>
-              <div className="case-study-block">
-                <h3>Bachelor of Engineering in Computer Science</h3>
-                <p>Chitkara University · Rajpura, Punjab, India</p>
-                <p className="project-subtext">2020–2024 · CGPA 9.84/10</p>
-              </div>
-              <div className="case-study-block">
-                <h3>12th Class</h3>
-                <p>Sanatan Dharam Vidya Mandir School · Panipat, Haryana, India</p>
-                <p className="project-subtext">2019–2020</p>
-              </div>
-            </article>
-            <article className="panel content-card">
-              <p className="detail-label">Positions of Responsibility · ISTE, Chitkara University</p>
-              <div className="case-study-block">
-                <h3>President</h3>
-                <p className="project-subtext">Jul 2022–Jul 2023</p>
-                <ul>
-                  <li>Led a 30+ member technical society and organized 15+ events and workshops reaching 500+ students.</li>
-                  <li>Led event planning, team coordination, promotions, faculty collaboration, and speaker outreach.</li>
-                  <li>Mentored team members and emerging leads to support smooth delivery and continuity.</li>
-                </ul>
-              </div>
-              <div className="case-study-block">
-                <h3>Senior Executive</h3>
-                <p className="project-subtext">Mar 2022–Jun 2022</p>
-                <ul>
-                  <li>Coordinated on-site event flow, student movement, discipline, and crowd management.</li>
-                  <li>Handled stage and backstage logistics, speaker assistance, and volunteer assignments.</li>
-                </ul>
-              </div>
-              <div className="case-study-block">
-                <h3>Database Head</h3>
-                <p className="project-subtext">Nov 2021–Feb 2022</p>
-                <ul>
-                  <li>Maintained registration, participant, attendance, and feedback records.</li>
-                  <li>Coordinated certificate preparation and distribution, keeping participant and event records accurate.</li>
-                </ul>
-              </div>
-            </article>
-          </div>
-          <div className="grid-two credential-grid">
-            <article className="panel content-card">
-              <p className="detail-label">Award</p>
-              <div className="case-study-block">
-                <h3>ISTE Best Student Award 2023</h3>
-                <p>Presented at the ISTE Student Convention 2023, GNA University, Punjab.</p>
-                <p className="certificate-note">Certificate link to be added.</p>
-              </div>
-            </article>
-            <article className="panel content-card">
-              <p className="detail-label">Certificates</p>
-              <div className="case-study-block">
-                <h3>Organising</h3>
-                <ul className="certificate-list">
-                  <li>RRR to EnvironQuest · Mar 2023 <span>(link to be updated)</span></li>
-                  <li>Five Days National Workshop · Jul 2022 <span>(link to be updated)</span></li>
-                  <li>ISTE Orientation 2021 · Dec 2021 <span>(link to be updated)</span></li>
-                </ul>
-              </div>
-              <div className="case-study-block">
-                <h3>Learning</h3>
-                <ul className="certificate-list">
-                  <li>
-                    <a className="certificate-link" href="https://ninjasfiles.s3.amazonaws.com/certificate141048825e6286a411998362029b7d04d95c641.pdf" target="_blank" rel="noreferrer">Coding Ninjas · Advanced Web Development</a> · Jun 2021
-                  </li>
-                  <li>
-                    <a className="certificate-link" href="https://ninjasfiles.s3.amazonaws.com/certificate14082542d792014eae3bde5809a0a3ac946553b.pdf" target="_blank" rel="noreferrer">Coding Ninjas · Object Oriented Programming in Java</a> · Jun 2021
-                  </li>
-                </ul>
-              </div>
-            </article>
-          </div>
-        </section>
-
         <section id="work" className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">06 / Engineering Work</p>
+            <p className="section-tag">04 / Engineering Work</p>
             <h2>
-              Case studies from the features, tools, and systems I have built and improved.
+              Case studies from the systems I have built and improved.
             </h2>
           </div>
           <div className="project-grid">
             {caseStudies.map((project) => (
-              <article
-                className={`panel project-card ${project.featured ? "featured-project" : ""} ${
-                  project.placeholder ? "placeholder-project" : ""
-                }`}
-                key={project.title}
-              >
+              <article className="panel project-card" key={project.title}>
                 <div className="project-topline">
                   <span>{project.eyebrow}</span>
                 </div>
                 <h3>{project.title}</h3>
-                <p className="project-subtext">{project.meta}</p>
-                <p>{project.description}</p>
-                <div className="case-study-block">
-                  <p className="detail-label">Engineering Challenges</p>
-                  <ul>
-                    {project.challenges.map((challenge) => (
-                      <li key={challenge}>{challenge}</li>
-                    ))}
-                  </ul>
-                </div>
-                <div className="case-study-block">
-                  <p className="detail-label">Approach</p>
-                  <ul>
-                    {project.approach.map((item) => (
-                      <li key={item}>{item}</li>
-                    ))}
-                  </ul>
-                </div>
-                <p className="impact-line">{project.impact}</p>
+                <p className="project-subtext">{project.description}</p>
                 <div className="chip-row">
                   {project.chips.map((chip) => (
                     <span key={chip}>{chip}</span>
                   ))}
                 </div>
+                <button
+                  className="project-link case-study-open"
+                  type="button"
+                  onClick={() => openCaseStudy(project)}
+                >
+                  View case study ↗
+                </button>
               </article>
             ))}
           </div>
         </section>
 
+        <section id="background" className="content-section reveal">
+          <div className="section-heading">
+            <p className="section-tag">05 / Background</p>
+            <h2>Education, leadership, and recognition.</h2>
+          </div>
+          <div className="background-block">
+            <div className="education-grid">
+              <article className="panel education-card">
+                <p className="detail-label education-card-label">Education</p>
+                <div className="education-entry">
+                  <div className="education-entry-heading">
+                    <h3>Bachelor of Engineering in Computer Science</h3>
+                    <p className="education-period">2020–2024</p>
+                  </div>
+                  <p className="education-school-location">
+                    <strong>Chitkara University</strong> · Rajpura, India
+                  </p>
+                  <p className="education-result">
+                    CGPA: <strong>9.84/10</strong>
+                  </p>
+                </div>
+                <div className="education-entry">
+                  <div className="education-entry-heading">
+                    <h3>Senior Secondary Education, CBSE (12th Grade)</h3>
+                    <p className="education-period">2019–2020</p>
+                  </div>
+                  <p className="education-school-location">
+                    <strong>Sanatan Dharam Vidya Mandir School</strong> ·
+                    Panipat, India
+                  </p>
+                  <p className="education-result">
+                    Percentage: <strong>85%</strong>
+                  </p>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div className="background-highlight-grid">
+            <article className="panel leadership-card">
+              <p className="detail-label">Leadership · Indian Society for Technical Education, Chitkara University</p>
+              <ol className="leadership-timeline">
+                <li className="leadership-entry leadership-entry-featured">
+                  <div className="leadership-entry-head">
+                    <h3>President</h3>
+                    <span>Jul 2022–Jul 2023</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Led a 30+ member technical society and organized 15+ events
+                      and workshops reaching 500+ students.
+                    </li>
+                    <li>
+                      Led event planning, team coordination, promotions, faculty
+                      collaboration, and speaker outreach.
+                    </li>
+                    <li>
+                      Mentored team members and emerging leads to support smooth
+                      delivery and continuity.
+                    </li>
+                  </ul>
+                </li>
+                <li className="leadership-entry">
+                  <div className="leadership-entry-head">
+                    <h3>Senior Executive</h3>
+                    <span>Mar 2022–Jun 2022</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Coordinated on-site event flow, student movement,
+                      discipline, and crowd management.
+                    </li>
+                    <li>
+                      Handled stage and backstage logistics, speaker assistance,
+                      and volunteer assignments.
+                    </li>
+                  </ul>
+                </li>
+                <li className="leadership-entry">
+                  <div className="leadership-entry-head">
+                    <h3>Database Head</h3>
+                    <span>Nov 2021–Feb 2022</span>
+                  </div>
+                  <ul>
+                    <li>
+                      Maintained registration, participant, attendance, and
+                      feedback records.
+                    </li>
+                    <li>
+                      Coordinated certificate preparation and distribution,
+                      keeping participant and event records accurate.
+                    </li>
+                  </ul>
+                </li>
+              </ol>
+            </article>
+            <article className="panel award-card">
+              <div className="award-card-layout">
+                <div className="award-copy">
+                  <p className="detail-label">Awards &amp; Recognition</p>
+                  <h3>ISTE Best Student Award 2023</h3>
+                  <p>
+                    Presented at the ISTE Student Convention 2023, GNA University,
+                    Punjab.
+                  </p>
+                </div>
+                <button
+                  className="certificate-preview-trigger award-certificate-preview"
+                  type="button"
+                  onClick={() =>
+                    openCertificate({
+                      title: "ISTE Best Student Award 2023",
+                      image: "/certificates/iste-best-student.jpg",
+                    })
+                  }
+                  aria-label="Preview ISTE Best Student Award 2023 certificate"
+                >
+                  <img
+                    src="/certificates/iste-best-student-thumb.jpg"
+                    alt="ISTE Best Student Award 2023 certificate thumbnail"
+                    loading="lazy"
+                  />
+                  <span>View certificate</span>
+                </button>
+              </div>
+            </article>
+          </div>
+
+          <div className="background-block certificates-block">
+            <article className="panel certificate-collection-card">
+              <p className="detail-label certificate-collection-label">
+                Certificates
+              </p>
+              <div className="certificate-categories">
+                <section className="certificate-category-section">
+                  <div className="certificate-category-heading">
+                    <h3>Technical Learning</h3>
+                  </div>
+                  <div className="certificate-gallery">
+                    {technicalCertificates.map((certificate) => (
+                      <CertificateTile
+                        certificate={certificate}
+                        key={certificate.title}
+                        onPreview={openCertificate}
+                      />
+                    ))}
+                  </div>
+                </section>
+                <section className="certificate-category-section">
+                  <div className="certificate-category-heading">
+                    <h3>Event Organisation &amp; Leadership</h3>
+                  </div>
+                  <div className="certificate-gallery">
+                    {eventCertificates.map((certificate) => (
+                      <CertificateTile
+                        certificate={certificate}
+                        key={certificate.title}
+                        onPreview={openCertificate}
+                      />
+                    ))}
+                  </div>
+                </section>
+              </div>
+            </article>
+          </div>
+        </section>
+
         <section className="content-section reveal">
           <div className="section-heading">
-            <p className="section-tag">07 / Toolkit</p>
+            <p className="section-tag">06 / Toolkit</p>
             <h2>Tools I use to build and support software.</h2>
           </div>
           <div className="tool-columns">
@@ -762,27 +1017,9 @@ function App() {
           </div>
         </section>
 
-        <section className="content-section reveal">
-          <div className="section-heading">
-            <p className="section-tag">08 / Engineering Principles</p>
-            <h2>How I approach building systems that works in practice.</h2>
-          </div>
-          <div className="card-grid principles-grid">
-            {principles.map((principle) => (
-              <article
-                className="panel skill-card principle-card"
-                key={principle.title}
-              >
-                <h3>{principle.title}</h3>
-                <p>{principle.text}</p>
-              </article>
-            ))}
-          </div>
-        </section>
-
         <section id="contact" className="content-section reveal">
           <article className="panel contact-panel">
-            <p className="section-tag">09 / Contact</p>
+            <p className="section-tag">07 / Contact</p>
             <h2>
               Looking for someone who builds dependable systems with care?
             </h2>
@@ -817,7 +1054,144 @@ function App() {
           </article>
         </section>
       </main>
+
+      {selectedCertificate && (
+        <div
+          className="certificate-modal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setSelectedCertificate(null);
+            }
+          }}
+        >
+          <section
+            className="certificate-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="certificate-modal-title"
+            ref={certificateDialogRef}
+          >
+            <div className="certificate-modal-header">
+              <h2 id="certificate-modal-title">{selectedCertificate.title}</h2>
+              <button
+                className="certificate-modal-close"
+                type="button"
+                onClick={() => setSelectedCertificate(null)}
+                aria-label="Close certificate preview"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <img
+              className="certificate-modal-image"
+              src={selectedCertificate.image}
+              alt={`${selectedCertificate.title} certificate`}
+            />
+          </section>
+        </div>
+      )}
+
+      {selectedCaseStudy && (
+        <div
+          className="certificate-modal-backdrop"
+          onMouseDown={(event) => {
+            if (event.target === event.currentTarget) {
+              setSelectedCaseStudy(null);
+            }
+          }}
+        >
+          <section
+            className="case-study-modal"
+            role="dialog"
+            aria-modal="true"
+            aria-labelledby="case-study-modal-title"
+            ref={caseStudyDialogRef}
+          >
+            <div className="certificate-modal-header case-study-modal-header">
+              <div>
+                <p className="project-topline">{selectedCaseStudy.eyebrow}</p>
+                <h2 id="case-study-modal-title">{selectedCaseStudy.title}</h2>
+              </div>
+              <button
+                className="certificate-modal-close case-study-close"
+                type="button"
+                onClick={() => setSelectedCaseStudy(null)}
+                aria-label="Close case study"
+              >
+                <span aria-hidden="true">×</span>
+              </button>
+            </div>
+            <div className="case-study-modal-content">
+              <section className="case-study-overview">
+                <p className="detail-label">Overview</p>
+                <p>{selectedCaseStudy.description}</p>
+              </section>
+              <div className="case-study-detail-grid">
+                <section className="case-study-detail">
+                  <p className="detail-label">Engineering Challenges</p>
+                  <ul>
+                    {selectedCaseStudy.challenges.map((challenge) => (
+                      <li key={challenge}>{challenge}</li>
+                    ))}
+                  </ul>
+                </section>
+                <section className="case-study-detail">
+                  <p className="detail-label">Approach</p>
+                  <ul>
+                    {selectedCaseStudy.approach.map((item) => (
+                      <li key={item}>{item}</li>
+                    ))}
+                  </ul>
+                </section>
+              </div>
+              {selectedCaseStudy.impact && (
+                <section className="case-study-impact">
+                  <p className="detail-label">Impact</p>
+                  <p>{selectedCaseStudy.impact}</p>
+                </section>
+              )}
+            </div>
+          </section>
+        </div>
+      )}
     </div>
+  );
+}
+
+function CertificateTile({ certificate, onPreview }) {
+  return (
+    <article className="certificate-tile">
+      <div className="certificate-tile-copy">
+        <span className="certificate-tile-title">{certificate.title}</span>
+        <span className="certificate-tile-meta">
+          {certificate.issuer} · {certificate.year}
+          {certificate.verificationUrl && (
+            <>
+              {" · "}
+              <a
+                className="certificate-verification-link"
+                href={certificate.verificationUrl}
+                target="_blank"
+                rel="noreferrer"
+              >
+                Verify ↗
+              </a>
+            </>
+          )}
+        </span>
+      </div>
+      <button
+        className="certificate-thumbnail-preview"
+        type="button"
+        onClick={() => onPreview(certificate)}
+        aria-label={`Preview ${certificate.title} certificate`}
+      >
+        <span className="certificate-thumbnail-wrap">
+          <img src={certificate.thumbnail} alt="" loading="lazy" />
+          <span className="certificate-thumbnail-hint">Preview</span>
+        </span>
+      </button>
+    </article>
   );
 }
 
