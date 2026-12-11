@@ -347,9 +347,35 @@ main {
   grid-template-columns: minmax(0, 2.6fr) minmax(0, 1.4fr);
 }
 
-.card-grid,
-.tool-columns {
+.card-grid {
   grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+/* Toolkit: three-column grid with long-list cards spanning two columns. */
+.tool-columns {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-items: stretch;
+  grid-auto-flow: row;
+}
+
+.tool-card {
+  min-width: 0;
+  height: 100%;
+}
+
+.tool-card-wide {
+  grid-column: span 2;
+}
+
+.tool-card-list {
+  margin: 1rem 0 0;
+  padding-left: 1.1rem;
+}
+
+.tool-card-list-columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 1.5rem;
 }
 
 .project-grid {
@@ -1135,13 +1161,28 @@ main {
     grid-template-columns: 1fr;
   }
 
+  .tool-card-wide {
+    grid-column: auto;
+  }
+
+  .tool-card-list-columns {
+    grid-template-columns: 1fr;
+  }
+
   .hero {
     min-height: auto;
   }
 
-  .card-grid,
+  .card-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .tool-columns {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .tool-card-wide {
+    grid-column: span 2;
   }
 }
 

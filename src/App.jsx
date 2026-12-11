@@ -384,51 +384,89 @@ const caseStudies = [
 
 const skills = [
   {
-    title: "Backend",
+    title: "Languages & Backend",
+    layout: "wide",
     items: [
-      "Node.js",
+      "JavaScript",
       "TypeScript",
-      "Express",
-      "Java",
+      "Node.js",
+      "Express.js",
+      "Bun",
       "REST APIs",
       "GraphQL",
-      "OAuth",
+      "OAuth 2.0",
       "Webhooks",
+      "API Integrations",
+      "CLI Development",
       "Microservices",
     ],
   },
   {
-    title: "Data",
-    items: ["MongoDB", "MySQL", "PostgreSQL", "SQLite", "Redis", "Valkey"],
+    title: "Frontend",
+    items: [
+      "HTML",
+      "CSS",
+      "React.js",
+      "Vue.js",
+    ],
   },
   {
-    title: "Cloud & Ops",
+    title: "Databases & Caching",
+    items: [
+      "MongoDB",
+      "MySQL",
+      "PostgreSQL",
+      "SQLite",
+      "Redis",
+      "Valkey",
+    ],
+  },
+  {
+    title: "Cloud & DevOps",
+    layout: "wide",
     items: [
       "AWS Lambda",
-      "AWS ECS",
       "AWS S3",
       "AWS SQS",
       "AWS CloudWatch",
       "Cloudflare Workers",
-      "Durable Objects",
+      "Cloudflare Durable Objects",
       "Cloudflare D1",
       "Cloudflare R2",
       "Docker",
+      "GitHub Actions",
+      "GitLab CI/CD",
       "Azure DevOps",
-      "Gitlab CI/CD",
-      "GitHub CI/CD",
+    ],
+  },
+    {
+    title: "Developer Tools",
+    layout: "wide",
+    items: [
+      "Git",
+      "GitHub",
+      "Cursor",
+      "Claude",
+      "Postman",
+      "Zapier",
+      "Mocha",
+      "Portkey",
+      "Redash",
+      "Appsmith",
       "Sentry",
+      "Slack Bolt",
+    
     ],
   },
   {
-    title: "AI & Product Tools",
+    title: "AI & Automation",
     items: [
-      "ONNX & Embeddings",
+      "LLM Integration",
+      "Prompt Engineering",
+      "AI-powered Applications",
+      "RAG",
+      "Embeddings",
       "Semantic Search",
-      "AI Retrieval",
-      "Redash",
-      "Appsmith",
-      "Integrations & Automation",
     ],
   },
 ];
@@ -1005,9 +1043,20 @@ function App() {
           </div>
           <div className="tool-columns">
             {skills.map((group) => (
-              <article className="panel tool-card" key={group.title}>
+              <article
+                className={`panel tool-card ${
+                  group.layout === "wide" ? "tool-card-wide" : ""
+                }`}
+                key={group.title}
+              >
                 <h3>{group.title}</h3>
-                <ul>
+                <ul
+                  className={
+                    group.layout === "wide"
+                      ? "tool-card-list tool-card-list-columns"
+                      : "tool-card-list"
+                  }
+                >
                   {group.items.map((item) => (
                     <li key={item}>{item}</li>
                   ))}
